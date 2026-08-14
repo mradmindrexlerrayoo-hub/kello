@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify Account</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <div class="card">
+      <h1>Verify your account</h1>
+      <p>Enter your phone number to continue.</p>
+
+      <form id="phoneForm">
+        <input
+          type="tel"
+          id="phone"
+          placeholder="+254 700 000 000"
+          required
+        >
+
+        <button type="submit">Continue</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("phoneForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const phone = document.getElementById("phone").value.trim();
+
+      if (!phone) return;
+
+      sessionStorage.setItem("phone", phone);
+      window.location.href = "verify.html";
+    });
+  </script>
+
+</body>
+</html>
