@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enter Verification Code</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <div class="card">
+      <h1>Verification</h1>
+      <p>Enter the verification code sent to your phone.</p>
+
+      <form id="verifyForm">
+        <input
+          type="text"
+          id="code"
+          placeholder="Verification code"
+          maxlength="10"
+          required
+        >
+
+        <button type="submit">Verify</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("verifyForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const code = document.getElementById("code").value.trim();
+
+      if (!code) return;
+
+      // Send this to your legitimate verification backend.
+      console.log("Verification submitted");
+
+      window.location.href = "success.html";
+    });
+  </script>
+
+</body>
+</html>
